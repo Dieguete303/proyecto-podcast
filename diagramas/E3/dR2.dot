@@ -1,0 +1,27 @@
+digraph G{ rankdir=LR; nodesep=0.2; ranksep=1.0; splines=true; node [shape=plaintext]; node [fontname="DejaVu Sans", fontsize=10]; edge [fontname="DejaVu Sans", fontsize=9, arrowsize=0.7, color="#333333"]; 
+GestorComunidad [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f2f2f2" COLOR="#888888"><TR><TD><FONT POINT-SIZE="8">«control»</FONT></TD></TR><TR><TD><B>GestorComunidad</B></TD></TR></TABLE>>];
+GestorMetricas [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f2f2f2" COLOR="#888888"><TR><TD><FONT POINT-SIZE="8">«control»</FONT></TD></TR><TR><TD><B>GestorMetricas</B></TD></TR></TABLE>>];
+GestorNotificaciones [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f2f2f2" COLOR="#888888"><TR><TD><FONT POINT-SIZE="8">«control»</FONT></TD></TR><TR><TD><B>GestorNotificaciones</B></TD></TR></TABLE>>];
+subgraph cluster_r{ label="«paquete» repositorios"; style="rounded,dashed"; color="#777777"; fontsize=11;
+RepositorioComunidad [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f3ecfb" COLOR="#611bb8"><TR><TD><FONT POINT-SIZE="8">«interface»</FONT></TD></TR><TR><TD><B>RepositorioComunidad</B></TD></TR><HR/><TR><TD> </TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">+guardarComentario(c: Comentario): void</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">+guardarSugerencia(s: Sugerencia): void</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">+ocultar(idItem: int): void</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">+eliminar(idItem: int): void</TD></TR></TABLE>>];
+RepositorioNotificaciones [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f3ecfb" COLOR="#611bb8"><TR><TD><FONT POINT-SIZE="8">«interface»</FONT></TD></TR><TR><TD><B>RepositorioNotificaciones</B></TD></TR><HR/><TR><TD> </TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">+guardar(n: Notificacion): void</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">+pendientes(u: Usuario): List&lt;Notificacion&gt;</TD></TR></TABLE>>];
+RepositorioReproducciones [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f3ecfb" COLOR="#611bb8"><TR><TD><FONT POINT-SIZE="8">«interface»</FONT></TD></TR><TR><TD><B>RepositorioReproducciones</B></TD></TR><HR/><TR><TD> </TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">+registrar(r: Reproduccion): void</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">+contar(idEp: int): int</TD></TR></TABLE>>];
+}
+RepositorioUsuarios [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f2f2f2" COLOR="#888888"><TR><TD><FONT POINT-SIZE="8">«interface»</FONT></TD></TR><TR><TD><B>RepositorioUsuarios</B></TD></TR></TABLE>>];
+subgraph cluster_m{ label="«paquete» repositorios_mysql / almacen_archivos"; style="rounded,dashed"; color="#777777"; fontsize=11;
+RepositorioComunidadMySQL [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f2f2f2" COLOR="#888888"><TR><TD><FONT POINT-SIZE="8">«implementación»</FONT></TD></TR><TR><TD><B>RepositorioComunidadMySQL</B></TD></TR></TABLE>>];
+RepositorioNotificacionesMySQL [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f2f2f2" COLOR="#888888"><TR><TD><FONT POINT-SIZE="8">«implementación»</FONT></TD></TR><TR><TD><B>RepositorioNotificacionesMySQL</B></TD></TR></TABLE>>];
+RepositorioReproduccionesMySQL [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f2f2f2" COLOR="#888888"><TR><TD><FONT POINT-SIZE="8">«implementación»</FONT></TD></TR><TR><TD><B>RepositorioReproduccionesMySQL</B></TD></TR></TABLE>>];
+}
+GestorComunidad -> RepositorioComunidad [arrowhead=vee, headlabel="1", labeldistance=1.4, fontsize=9];
+GestorMetricas -> RepositorioReproducciones [arrowhead=vee, headlabel="1", labeldistance=1.4, fontsize=9];
+GestorMetricas -> RepositorioComunidad [arrowhead=vee, headlabel="1", labeldistance=1.4, fontsize=9];
+GestorNotificaciones -> RepositorioNotificaciones [arrowhead=vee, headlabel="1", labeldistance=1.4, fontsize=9];
+GestorNotificaciones -> RepositorioUsuarios [arrowhead=vee, headlabel="1", labeldistance=1.4, fontsize=9];
+RepositorioComunidad -> RepositorioComunidadMySQL [dir=back, arrowtail=onormal, arrowhead=none, style=dashed];
+RepositorioNotificaciones -> RepositorioNotificacionesMySQL [dir=back, arrowtail=onormal, arrowhead=none, style=dashed];
+RepositorioReproducciones -> RepositorioReproduccionesMySQL [dir=back, arrowtail=onormal, arrowhead=none, style=dashed];
+{rank=same; GestorComunidad; GestorMetricas; GestorNotificaciones}
+{rank=same; RepositorioComunidad; RepositorioNotificaciones; RepositorioReproducciones; RepositorioUsuarios}
+{rank=same; RepositorioComunidadMySQL; RepositorioNotificacionesMySQL; RepositorioReproduccionesMySQL}
+}

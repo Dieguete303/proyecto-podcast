@@ -1,0 +1,23 @@
+digraph G{ splines=true; node [fontname="DejaVu Sans", fontsize=10]; edge [fontname="DejaVu Sans", fontsize=9, arrowsize=0.7, color="#333333"]; 
+CL [shape=box, style="dashed,rounded", color="#777777", fixedsize=true, width=3.4722222222222223, height=5.277777777777778, pos="170,225!", label=<<FONT POINT-SIZE="10">Aplicación web (PHP)</FONT>>, labelloc=t];
+Navegador [shape=component, style=filled, fillcolor="#f3ecfb", color="#611bb8", fixedsize=true, width=2.361111111111111, height=0.6666666666666666, pos="170,500!", label=<<B>Navegador</B><BR/><FONT POINT-SIZE="8">HTML, CSS, Bootstrap</FONT>>];
+Controladores [shape=component, style=filled, fillcolor="#f3ecfb", color="#611bb8", fixedsize=true, width=2.361111111111111, height=0.6666666666666666, pos="170,380!", label=<<B>Controladores web</B><BR/><FONT POINT-SIZE="8">scripts PHP</FONT>>];
+Gestores [shape=component, style=filled, fillcolor="#f3ecfb", color="#611bb8", fixedsize=true, width=2.361111111111111, height=0.6666666666666666, pos="170,255!", label=<<B>Gestores</B><BR/><FONT POINT-SIZE="8">lógica de negocio</FONT>>];
+Repositorios [shape=component, style=filled, fillcolor="#f3ecfb", color="#611bb8", fixedsize=true, width=2.361111111111111, height=0.6666666666666666, pos="170,105!", label=<<B>Repositorios</B><BR/><FONT POINT-SIZE="8">acceso a datos</FONT>>];
+MySQL [shape=component, style=filled, fillcolor="#f3ecfb", color="#611bb8", fixedsize=true, width=2.0833333333333335, height=0.6666666666666666, pos="400,140!", label=<<B>Base de datos</B><BR/><FONT POINT-SIZE="8">MySQL</FONT>>];
+Audio [shape=component, style=filled, fillcolor="#f3ecfb", color="#611bb8", fixedsize=true, width=2.0833333333333335, height=0.6666666666666666, pos="400,50!", label=<<B>Almacén de audio</B><BR/><FONT POINT-SIZE="8">ficheros en disco</FONT>>];
+b1 [shape=circle, style=filled, fillcolor="#fffbd1", color="#611bb8", fixedsize=true, width=0.22, label="", pos="170,440!"];
+b1_t [shape=plaintext, pos="230,440!", fixedsize=true, width=1.1, height=0.3, label=<<FONT POINT-SIZE="8">HTTPS</FONT>>];
+b2 [shape=circle, style=filled, fillcolor="#fffbd1", color="#611bb8", fixedsize=true, width=0.22, label="", pos="170,318!"];
+b2_t [shape=plaintext, pos="245,318!", fixedsize=true, width=1.1, height=0.3, label=<<FONT POINT-SIZE="8">API de gestores</FONT>>];
+b3 [shape=circle, style=filled, fillcolor="#fffbd1", color="#611bb8", fixedsize=true, width=0.22, label="", pos="170,180!"];
+b3_t [shape=plaintext, pos="255,180!", fixedsize=true, width=1.1, height=0.3, label=<<FONT POINT-SIZE="8">API de repositorios</FONT>>];
+b4 [shape=circle, style=filled, fillcolor="#fffbd1", color="#611bb8", fixedsize=true, width=0.22, label="", pos="285,140!"];
+b4_t [shape=plaintext, pos="285,160!", fixedsize=true, width=1.1, height=0.3, label=<<FONT POINT-SIZE="8">SQL (PDO)</FONT>>];
+b5 [shape=circle, style=filled, fillcolor="#fffbd1", color="#611bb8", fixedsize=true, width=0.22, label="", pos="285,50!"];
+b5_t [shape=plaintext, pos="285,70!", fixedsize=true, width=1.1, height=0.3, label=<<FONT POINT-SIZE="8">Ficheros</FONT>>];
+edge [arrowhead=none];
+Controladores -> b1; Gestores -> b2; Repositorios -> b3; MySQL -> b4; Audio -> b5;
+edge [style=dashed, arrowhead=vee];
+Navegador -> b1; Controladores -> b2; Gestores -> b3; Repositorios -> b4; Repositorios -> b5;
+}

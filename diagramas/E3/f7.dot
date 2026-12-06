@@ -1,0 +1,25 @@
+digraph G{ rankdir=TB; compound=true; nodesep=0.5; ranksep=0.5; splines=true; node [fontname="DejaVu Sans", fontsize=10]; edge [fontname="DejaVu Sans", fontsize=9, arrowsize=0.7, color="#333333"]; 
+ini [shape=circle, style=filled, fillcolor="#111111", label="", width=0.2, fixedsize=true];
+fin [shape=doublecircle, style=filled, fillcolor="#111111", label="", width=0.16, fixedsize=true];
+subgraph cluster_prod{ label="En producción"; style="rounded,dashed"; color="#777777"; fontsize=11;
+B [shape=box, style="rounded,filled", fillcolor="#f3ecfb", color="#611bb8", label="Borrador", margin="0.14,0.08"];
+P [shape=box, style="rounded,filled", fillcolor="#f3ecfb", color="#611bb8", label="Planificado", margin="0.14,0.08"];
+G [shape=box, style="rounded,filled", fillcolor="#f3ecfb", color="#611bb8", label="Grabado", margin="0.14,0.08"];
+E [shape=box, style="rounded,filled", fillcolor="#f3ecfb", color="#611bb8", label="En edición", margin="0.14,0.08"];
+L [shape=box, style="rounded,filled", fillcolor="#f3ecfb", color="#611bb8", label="Listo para publicar", margin="0.14,0.08"];
+}
+Pub [shape=box, style="rounded,filled", fillcolor="#f3ecfb", color="#611bb8", label="Publicado", margin="0.14,0.08"];
+R [shape=box, style="rounded,filled", fillcolor="#f3ecfb", color="#611bb8", label="Retirado", margin="0.14,0.08"];
+C [shape=box, style="rounded,filled", fillcolor="#f3ecfb", color="#611bb8", label="Cancelado", margin="0.14,0.08"];
+ini -> B [label="crear / asignar escaleta base"];
+B -> P [label="avanzar"]; P -> G [label="avanzar"]; G -> E [label="avanzar"];
+E -> L [label="avanzar [audio ∧ notas]"];
+E -> E [label="avanzar [falta audio o notas]\n/ mostrar error"];
+L -> E [label="devolverAEdicion", constraint=false];
+L -> L [label="programar(fecha)\n[fecha > ahora]"];
+L -> Pub [label="publicar [audio ∧ notas]\n/ registrar y notificar"];
+L -> Pub [label="fechaProgramada alcanzada\n[fechaProgramada ≤ ahora]", constraint=false];
+Pub -> R [label="despublicar"]; R -> Pub [label="republicar [audio ∧ notas]", constraint=false];
+B -> C [ltail=cluster_prod, label="cancelar [no publicado]"];
+C -> fin;
+}

@@ -1,0 +1,32 @@
+digraph G{ rankdir=LR; nodesep=0.2; ranksep=1.0; splines=true; node [shape=plaintext]; node [fontname="DejaVu Sans", fontsize=10]; edge [fontname="DejaVu Sans", fontsize=9, arrowsize=0.7, color="#333333"]; 
+ControlAcceso [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f2f2f2" COLOR="#888888"><TR><TD><FONT POINT-SIZE="8">«control»</FONT></TD></TR><TR><TD><B>ControlAcceso</B></TD></TR></TABLE>>];
+GestorEpisodios [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f2f2f2" COLOR="#888888"><TR><TD><FONT POINT-SIZE="8">«control»</FONT></TD></TR><TR><TD><B>GestorEpisodios</B></TD></TR></TABLE>>];
+GestorEscaleta [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f2f2f2" COLOR="#888888"><TR><TD><FONT POINT-SIZE="8">«control»</FONT></TD></TR><TR><TD><B>GestorEscaleta</B></TD></TR></TABLE>>];
+GestorSuscripciones [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f2f2f2" COLOR="#888888"><TR><TD><FONT POINT-SIZE="8">«control»</FONT></TD></TR><TR><TD><B>GestorSuscripciones</B></TD></TR></TABLE>>];
+subgraph cluster_r{ label="«paquete» repositorios"; style="rounded,dashed"; color="#777777"; fontsize=11;
+RepositorioUsuarios [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f3ecfb" COLOR="#611bb8"><TR><TD><FONT POINT-SIZE="8">«interface»</FONT></TD></TR><TR><TD><B>RepositorioUsuarios</B></TD></TR><HR/><TR><TD> </TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">+buscarPorCorreo(correo: String): Usuario</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">+guardar(u: Usuario): void</TD></TR></TABLE>>];
+RepositorioEpisodios [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f3ecfb" COLOR="#611bb8"><TR><TD><FONT POINT-SIZE="8">«interface»</FONT></TD></TR><TR><TD><B>RepositorioEpisodios</B></TD></TR><HR/><TR><TD> </TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">+obtener(id: int): Episodio</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">+guardar(ep: Episodio): void</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">+listarProximos(): List&lt;Episodio&gt;</TD></TR></TABLE>>];
+RepositorioSuscripciones [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f3ecfb" COLOR="#611bb8"><TR><TD><FONT POINT-SIZE="8">«interface»</FONT></TD></TR><TR><TD><B>RepositorioSuscripciones</B></TD></TR><HR/><TR><TD> </TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">+activaDe(u: Usuario): Suscripcion</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">+guardar(s: Suscripcion): void</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">+niveles(): List&lt;NivelSuscripcion&gt;</TD></TR></TABLE>>];
+RepositorioArchivos [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f3ecfb" COLOR="#611bb8"><TR><TD><FONT POINT-SIZE="8">«interface»</FONT></TD></TR><TR><TD><B>RepositorioArchivos</B></TD></TR><HR/><TR><TD> </TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">+guardarAudio(idEp: int,<BR ALIGN="LEFT"/>&nbsp;&nbsp;&nbsp;&nbsp;datos: byte[]): String</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">+obtenerAudio(ruta: String): byte[]</TD></TR></TABLE>>];
+}
+subgraph cluster_m{ label="«paquete» repositorios_mysql / almacen_archivos"; style="rounded,dashed"; color="#777777"; fontsize=11;
+RepositorioUsuariosMySQL [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f2f2f2" COLOR="#888888"><TR><TD><FONT POINT-SIZE="8">«implementación»</FONT></TD></TR><TR><TD><B>RepositorioUsuariosMySQL</B></TD></TR></TABLE>>];
+RepositorioEpisodiosMySQL [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f2f2f2" COLOR="#888888"><TR><TD><FONT POINT-SIZE="8">«implementación»</FONT></TD></TR><TR><TD><B>RepositorioEpisodiosMySQL</B></TD></TR></TABLE>>];
+RepositorioSuscripcionesMySQL [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f2f2f2" COLOR="#888888"><TR><TD><FONT POINT-SIZE="8">«implementación»</FONT></TD></TR><TR><TD><B>RepositorioSuscripcionesMySQL</B></TD></TR></TABLE>>];
+RepositorioArchivosDisco [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f2f2f2" COLOR="#888888"><TR><TD><FONT POINT-SIZE="8">«implementación»</FONT></TD></TR><TR><TD><B>RepositorioArchivosDisco</B></TD></TR></TABLE>>];
+}
+ControlAcceso -> RepositorioUsuarios [arrowhead=vee, headlabel="1", labeldistance=1.4, fontsize=9];
+ControlAcceso -> RepositorioSuscripciones [arrowhead=vee, headlabel="1", labeldistance=1.4, fontsize=9];
+GestorEpisodios -> RepositorioEpisodios [arrowhead=vee, headlabel="1", labeldistance=1.4, fontsize=9];
+GestorEpisodios -> RepositorioArchivos [arrowhead=vee, headlabel="1", labeldistance=1.4, fontsize=9];
+GestorEscaleta -> RepositorioEpisodios [arrowhead=vee, headlabel="1", labeldistance=1.4, fontsize=9];
+GestorSuscripciones -> RepositorioSuscripciones [arrowhead=vee, headlabel="1", labeldistance=1.4, fontsize=9];
+GestorSuscripciones -> RepositorioUsuarios [arrowhead=vee, headlabel="1", labeldistance=1.4, fontsize=9];
+RepositorioUsuarios -> RepositorioUsuariosMySQL [dir=back, arrowtail=onormal, arrowhead=none, style=dashed];
+RepositorioEpisodios -> RepositorioEpisodiosMySQL [dir=back, arrowtail=onormal, arrowhead=none, style=dashed];
+RepositorioSuscripciones -> RepositorioSuscripcionesMySQL [dir=back, arrowtail=onormal, arrowhead=none, style=dashed];
+RepositorioArchivos -> RepositorioArchivosDisco [dir=back, arrowtail=onormal, arrowhead=none, style=dashed];
+{rank=same; ControlAcceso; GestorEpisodios; GestorEscaleta; GestorSuscripciones}
+{rank=same; RepositorioUsuarios; RepositorioEpisodios; RepositorioSuscripciones; RepositorioArchivos}
+{rank=same; RepositorioUsuariosMySQL; RepositorioEpisodiosMySQL; RepositorioSuscripcionesMySQL; RepositorioArchivosDisco}
+}

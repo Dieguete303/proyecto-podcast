@@ -1,0 +1,20 @@
+digraph G{ splines=true; node [fontname="DejaVu Sans", fontsize=10]; edge [fontname="DejaVu Sans", fontsize=9, arrowsize=0.7, color="#333333"]; 
+L1 [shape=box, style="dashed,rounded", color="#777777", fixedsize=true, width=4.722222222222222, height=1.5277777777777777, pos="175,445!", label=<<FONT POINT-SIZE="10">Capa de presentación</FONT>>, labelloc=t];
+L2 [shape=box, style="dashed,rounded", color="#777777", fixedsize=true, width=4.722222222222222, height=1.3888888888888888, pos="175,315!", label=<<FONT POINT-SIZE="10">Capa de lógica de negocio</FONT>>, labelloc=t];
+L3 [shape=box, style="dashed,rounded", color="#777777", fixedsize=true, width=4.722222222222222, height=2.7777777777777777, pos="175,140!", label=<<FONT POINT-SIZE="10">Capa de acceso a datos</FONT>>, labelloc=t];
+vistas [shape=tab, style=filled, fillcolor="#f3ecfb", color="#611bb8", fixedsize=true, width=2.0833333333333335, height=0.6111111111111112, pos="100,430!", label=<<B>vistas</B><BR/><FONT POINT-SIZE="8">plantillas HTML, CSS, Bootstrap</FONT>>];
+controladores_web [shape=tab, style=filled, fillcolor="#f3ecfb", color="#611bb8", fixedsize=true, width=2.0833333333333335, height=0.6111111111111112, pos="255,430!", label=<<B>controladores_web</B><BR/><FONT POINT-SIZE="8">scripts PHP de entrada</FONT>>];
+gestores [shape=tab, style=filled, fillcolor="#f3ecfb", color="#611bb8", fixedsize=true, width=4.444444444444445, height=0.8055555555555556, pos="175,300!", label=<<B>gestores</B><BR/><FONT POINT-SIZE="8">ControlAcceso, GestorEpisodios, GestorEscaleta,<BR/>GestorSuscripciones, GestorComunidad,<BR/>GestorMetricas, GestorNotificaciones</FONT>>];
+repositorios [shape=tab, style=filled, fillcolor="#f3ecfb", color="#611bb8", fixedsize=true, width=2.638888888888889, height=0.6111111111111112, pos="175,195!", label=<<B>repositorios</B><BR/><FONT POINT-SIZE="8">interfaces Repositorio*</FONT>>];
+repositorios_mysql [shape=tab, style=filled, fillcolor="#f3ecfb", color="#611bb8", fixedsize=true, width=2.0833333333333335, height=0.6111111111111112, pos="100,85!", label=<<B>repositorios_mysql</B><BR/><FONT POINT-SIZE="8">implementaciones PDO / MySQL</FONT>>];
+almacen_archivos [shape=tab, style=filled, fillcolor="#f3ecfb", color="#611bb8", fixedsize=true, width=2.0833333333333335, height=0.6111111111111112, pos="255,85!", label=<<B>almacen_archivos</B><BR/><FONT POINT-SIZE="8">implementación en disco</FONT>>];
+dominio [shape=tab, style=filled, fillcolor="#fff7d6", color="#8a6d00", fixedsize=true, width=1.5277777777777777, height=0.8611111111111112, pos="420,300!", label=<<B>dominio</B><BR/><FONT POINT-SIZE="8">entidades, roles y<BR/>estados del episodio</FONT>>];
+edge [style=dashed, arrowhead=vee, fontsize=8];
+controladores_web -> vistas [label="renderiza"];
+controladores_web -> gestores [label="usa"];
+gestores -> repositorios [label="usa"];
+gestores -> dominio [label="usa"];
+repositorios -> dominio [label="usa"];
+repositorios_mysql -> repositorios [arrowhead=onormal, label="implementa"];
+almacen_archivos -> repositorios [arrowhead=onormal, label="implementa"];
+}
