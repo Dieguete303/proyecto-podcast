@@ -1,0 +1,5 @@
+# Archivos temporales de Word y del sistema
+~$*
+*.tmp
+.DS_Store
+Thumbs.db
