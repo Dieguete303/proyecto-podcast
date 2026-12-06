@@ -1,0 +1,10 @@
+stateDiagram-v2
+[*] --> Borrador : crear episodio
+Borrador --> Planificado : planificar
+Planificado --> Grabado : grabar
+Grabado --> EnEdicion : iniciar edición
+EnEdicion --> ListoParaPublicar : [audio definitivo y notas adjuntos]
+ListoParaPublicar --> Publicado : publicar (inmediata o programada)
+Publicado --> [*]
+state "En Edición" as EnEdicion
+state "Listo para publicar" as ListoParaPublicar

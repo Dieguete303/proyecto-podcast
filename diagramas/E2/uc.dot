@@ -1,0 +1,32 @@
+digraph G {
+ rankdir=LR; splines=true; nodesep=0.18; ranksep=0.35; fontname="DejaVu Sans";
+ node [fontname="DejaVu Sans", fontsize=13];
+ edge [fontname="DejaVu Sans", fontsize=10, arrowsize=0.8];
+ node [shape=plaintext];
+ Visitante [label=<<TABLE BORDER="0" CELLBORDER="0"><TR><TD FIXEDSIZE="TRUE" WIDTH="40" HEIGHT="66"><IMG SRC="actor.png" SCALE="TRUE"/></TD></TR><TR><TD>Visitante</TD></TR></TABLE>>];
+ Oyente [label=<<TABLE BORDER="0" CELLBORDER="0"><TR><TD FIXEDSIZE="TRUE" WIDTH="40" HEIGHT="66"><IMG SRC="actor.png" SCALE="TRUE"/></TD></TR><TR><TD>Oyente</TD></TR></TABLE>>];
+ Suscriptor [label=<<TABLE BORDER="0" CELLBORDER="0"><TR><TD FIXEDSIZE="TRUE" WIDTH="40" HEIGHT="66"><IMG SRC="actor.png" SCALE="TRUE"/></TD></TR><TR><TD>Suscriptor</TD></TR></TABLE>>];
+ Podcaster [label=<<TABLE BORDER="0" CELLBORDER="0"><TR><TD FIXEDSIZE="TRUE" WIDTH="40" HEIGHT="66"><IMG SRC="actor.png" SCALE="TRUE"/></TD></TR><TR><TD>Podcaster /</TD></TR><TR><TD>Administrador</TD></TR></TABLE>>];
+ subgraph cluster_sys { label="Plataforma web del podcast"; fontsize=14; style=rounded; color="#611bb8"; penwidth=1.6;
+  node [shape=ellipse, image="", fixedsize=false, width=0, height=0, style=filled, fillcolor="#f3ecfb", color="#611bb8", labelloc=c];
+  U1 [label="Registrarse\n(HU-1)"]; U2 [label="Iniciar sesión\n(HU-2)"]; U3 [label="Gestionar cuenta\n(HU-3)"];
+  U4 [label="Crear episodio\n(HU-4)"]; U5 [label="Añadir y ordenar bloques\nde la escaleta (HU-5)"]; U6 [label="Calcular duración\nde la escaleta (HU-6)"];
+  U7 [label="Cambiar estado\ndel episodio (CU-2)"]; U8 [label="Validar requisitos\nde publicación (CU-1)"];
+  U9 [label="Gestionar niveles y acceso\nanticipado (HU-7)"]; U10 [label="Suscribirse (simulado)\n(HU-8)"];
+  U11 [label="Reproducir episodio en\nacceso anticipado (HU-9)"]; U12 [label="Enviar sugerencias\n(HU-10)"];
+  U13 [label="Moderar comentarios y\nsugerencias (HU-11)"]; U14 [label="Consultar panel de\nmétricas (HU-12)"];
+  U15 [label="Reproducir episodios\ny comentar (HU-13)"];
+ }
+ {rank=min; Visitante; Oyente; Suscriptor}
+ {rank=max; Podcaster}
+ edge [dir=none, color="#333333"];
+ Visitante -> U1;
+ Oyente -> U2; Oyente -> U3; Oyente -> U10; Oyente -> U12; Oyente -> U15;
+ Suscriptor -> U11;
+ U2 -> Podcaster; U3 -> Podcaster; U4 -> Podcaster; U5 -> Podcaster; U7 -> Podcaster; U9 -> Podcaster; U13 -> Podcaster; U14 -> Podcaster;
+ edge [dir=forward, arrowhead=onormal, color="#333333", constraint=false];
+ Suscriptor -> Oyente;
+ edge [style=dashed, arrowhead=vee, constraint=true];
+ U5 -> U6 [label="«include»"];
+ U8 -> U7 [label="«extend»"];
+}

@@ -1,0 +1,27 @@
+digraph G{ rankdir=TB; nodesep=0.35; ranksep=0.6; splines=true; fontname="DejaVu Sans";
+ node [shape=plaintext, fontname="DejaVu Sans", fontsize=12]; edge [fontname="DejaVu Sans", fontsize=10, arrowsize=0.7, color="#333333"];
+Usuario [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#f3ecfb" COLOR="#611bb8"><TR><TD><B>Usuario</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">nombre</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">correo</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">contraseña</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">rol</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">fechaRegistro</TD></TR></TABLE>>];
+NivelSuscripcion [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#f3ecfb" COLOR="#611bb8"><TR><TD><B>NivelSuscripcion</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">nombre</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">descripción</TD></TR></TABLE>>];
+Suscripcion [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#f3ecfb" COLOR="#611bb8"><TR><TD><B>Suscripcion</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">fechaAlta</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">fechaFin</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">activa</TD></TR></TABLE>>];
+Episodio [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#f3ecfb" COLOR="#611bb8"><TR><TD><B>Episodio</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">título</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">descripción</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">estado</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">audio</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">notasPrograma</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">accesoAnticipado</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">fechaPublicación</TD></TR></TABLE>>];
+Escaleta [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#f3ecfb" COLOR="#611bb8"><TR><TD><B>Escaleta</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">duraciónTotalEstimada</TD></TR></TABLE>>];
+BloqueEscaleta [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#f3ecfb" COLOR="#611bb8"><TR><TD><B>BloqueEscaleta</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">título</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">descripción</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">duraciónMin</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">orden</TD></TR></TABLE>>];
+CambioEstado [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#f3ecfb" COLOR="#611bb8"><TR><TD><B>CambioEstado</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">estadoAnterior</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">estadoNuevo</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">fecha</TD></TR></TABLE>>];
+Comentario [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#f3ecfb" COLOR="#611bb8"><TR><TD><B>Comentario</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">texto</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">fecha</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">visible</TD></TR></TABLE>>];
+Sugerencia [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#f3ecfb" COLOR="#611bb8"><TR><TD><B>Sugerencia</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">texto</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">fecha</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">visible</TD></TR></TABLE>>];
+Reproduccion [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#f3ecfb" COLOR="#611bb8"><TR><TD><B>Reproduccion</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">fecha</TD></TR></TABLE>>];
+Notificacion [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#f3ecfb" COLOR="#611bb8"><TR><TD><B>Notificacion</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">mensaje</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">fecha</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">leída</TD></TR></TABLE>>];
+Usuario -> Suscripcion [label="contrata", taillabel="1", headlabel="0..*", labeldistance=2.2, arrowhead=none];
+NivelSuscripcion -> Suscripcion [label="define", taillabel="1", headlabel="0..*", labeldistance=2.2, arrowhead=none];
+Episodio -> NivelSuscripcion [label="nivel mínimo\n(acceso anticipado)", taillabel="0..*", headlabel="0..1", labeldistance=2.2, arrowhead=none];
+Episodio -> Escaleta [label="tiene", taillabel="1", headlabel="1", labeldistance=2.2, arrowtail=diamond, dir=both, arrowhead=none];
+Escaleta -> BloqueEscaleta [label="se compone de", taillabel="1", headlabel="0..*", labeldistance=2.2, arrowtail=diamond, dir=both, arrowhead=none];
+Episodio -> CambioEstado [label="historial", taillabel="1", headlabel="0..*", labeldistance=2.2, arrowtail=diamond, dir=both, arrowhead=none];
+Usuario -> CambioEstado [label="realiza", taillabel="1", headlabel="0..*", labeldistance=2.2, arrowhead=none];
+Episodio -> Comentario [label="recibe", taillabel="1", headlabel="0..*", labeldistance=2.2, arrowhead=none];
+Usuario -> Comentario [label="escribe", taillabel="1", headlabel="0..*", labeldistance=2.2, arrowhead=none];
+Usuario -> Sugerencia [label="envía", taillabel="1", headlabel="0..*", labeldistance=2.2, arrowhead=none];
+Episodio -> Reproduccion [label="registra", taillabel="1", headlabel="0..*", labeldistance=2.2, arrowhead=none];
+Usuario -> Reproduccion [label="realiza", taillabel="1", headlabel="0..*", labeldistance=2.2, arrowhead=none];
+Usuario -> Notificacion [label="recibe", taillabel="1", headlabel="0..*", labeldistance=2.2, arrowhead=none];
+}
