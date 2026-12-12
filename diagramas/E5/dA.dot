@@ -1,0 +1,14 @@
+digraph G{ rankdir=TB; nodesep=0.3; ranksep=0.65; splines=true; compound=true; node [shape=plaintext]; node [fontname="DejaVu Sans", fontsize=10]; edge [fontname="DejaVu Sans", fontsize=9, arrowsize=0.7, color="#333333"]; 
+subgraph cluster_d{ label="«paquete» dominio (vista A: usuarios y suscripciones)"; style="rounded,dashed"; color="#777777"; fontsize=11;
+Usuario [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f3ecfb" COLOR="#611bb8"><TR><TD><B>Usuario</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">-id: int</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">-nombre: String</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">-correo: String</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">-claveHash: String</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">-fechaRegistro: Date</TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">+verificarClave(clave: String): bool</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">+cambiarRol(nuevo: Rol): void</TD></TR></TABLE>>];
+Rol [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f3ecfb" COLOR="#611bb8"><TR><TD><FONT POINT-SIZE="8">«enumeration»</FONT></TD></TR><TR><TD><B>Rol</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">OYENTE</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">SUSCRIPTOR</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">PODCASTER</TD></TR></TABLE>>];
+Suscripcion [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f3ecfb" COLOR="#611bb8"><TR><TD><B>Suscripcion</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">-fechaAlta: Date</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">-fechaFin: Date</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">-activa: bool</TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">+cubre(nivel: NivelSuscripcion): bool</TD></TR></TABLE>>];
+Nivel [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f3ecfb" COLOR="#611bb8"><TR><TD><B>NivelSuscripcion</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">-nombre: String</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">-descripcion: String</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">-rango: int</TD></TR></TABLE>>];
+Notif [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f3ecfb" COLOR="#611bb8"><TR><TD><B>Notificacion</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">-mensaje: String</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">-fecha: DateTime</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">-leida: bool</TD></TR></TABLE>>];
+}
+Usuario -> Rol [label="rol", taillabel="1", headlabel="1", arrowhead=vee, labeldistance=1.7, fontsize=9];
+Usuario -> Suscripcion [label="contrata", taillabel="1", headlabel="0..*", arrowhead=vee, labeldistance=1.7, fontsize=9];
+Suscripcion -> Nivel [label="es de nivel", taillabel="0..*", headlabel="1", arrowhead=vee, labeldistance=1.7, fontsize=9];
+Notif -> Usuario [label="destinatario", taillabel="0..*", headlabel="1", arrowhead=vee, labeldistance=1.7, fontsize=9];
+{rank=same; Rol; Suscripcion; Notif}
+}

@@ -1,0 +1,12 @@
+digraph G{ rankdir=LR; nodesep=0.3; ranksep=1.0; splines=true; node [shape=plaintext]; node [fontname="DejaVu Sans", fontsize=10]; edge [fontname="DejaVu Sans", fontsize=9, arrowsize=0.7, color="#333333"]; 
+Ep [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#fff7d6" COLOR="#8a6d00"><TR><TD><FONT POINT-SIZE="8">«sujeto»</FONT></TD></TR><TR><TD><B>Episodio</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">-observadores: List&lt;ObservadorEpisodio&gt;</TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">+aplicar(evento: EventoEpisodio,<BR ALIGN="LEFT"/>&nbsp;&nbsp;&nbsp;&nbsp;ahora: DateTime, autor: Usuario): void</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">+adjuntar(o: ObservadorEpisodio): void</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">+quitar(o: ObservadorEpisodio): void</TD></TR><TR><TD ALIGN="LEFT" BORDER="0">-notificar(c: CambioEstado): void</TD></TR></TABLE>>];
+Obs [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#fff7d6" COLOR="#8a6d00"><TR><TD><FONT POINT-SIZE="8">«interface»</FONT></TD></TR><TR><TD><B>ObservadorEpisodio</B></TD></TR><HR/><TR><TD> </TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">+actualizar(cambio: CambioEstado,<BR ALIGN="LEFT"/>&nbsp;&nbsp;&nbsp;&nbsp;episodio: Episodio): void</TD></TR></TABLE>>];
+Reg [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#fff7d6" COLOR="#8a6d00"><TR><TD><B>RegistroHistorial</B></TD></TR><HR/><TR><TD> </TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">+actualizar(cambio: CambioEstado,<BR ALIGN="LEFT"/>&nbsp;&nbsp;&nbsp;&nbsp;episodio: Episodio): void</TD></TR></TABLE>>];
+Not [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#fff7d6" COLOR="#8a6d00"><TR><TD><B>NotificadorSuscriptores</B></TD></TR><HR/><TR><TD> </TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">+actualizar(cambio: CambioEstado,<BR ALIGN="LEFT"/>&nbsp;&nbsp;&nbsp;&nbsp;episodio: Episodio): void</TD></TR></TABLE>>];
+Cambio [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="#f3ecfb" COLOR="#611bb8"><TR><TD><B>CambioEstado</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BORDER="0">-fecha: DateTime</TD></TR></TABLE>>];
+Ep -> Obs [arrowhead=vee, label="observadores", taillabel="1", headlabel="0..*", labeldistance=1.8, fontsize=9];
+Reg -> Obs [style=dashed, arrowhead=onormal];
+Not -> Obs [style=dashed, arrowhead=onormal];
+Obs -> Cambio [style=dashed, arrowhead=vee, label="recibe"];
+{rank=same; Reg; Not}
+}

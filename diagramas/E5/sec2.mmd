@@ -1,0 +1,23 @@
+sequenceDiagram
+actor P as Podcaster
+participant I as :Interfaz web
+participant G as :GestorEpisodios
+participant E as :Episodio
+P->>I: revisarParaPublicacion(idEpisodio)
+I->>G: cambiarEstado(idEpisodio, AVANZAR)
+G->>E: aplicar(AVANZAR)
+alt falta audio definitivo o notas
+ E-->>G: error (elemento que falta)
+ G-->>I: error
+ I-->>P: mostrar error, el estado no cambia
+else requisitos completos
+ E-->>G: estado LISTO_PARA_PUBLICAR (cambio registrado)
+ G-->>I: listo para publicar
+ I-->>P: solicitar confirmación
+ P->>I: confirmarPublicacion(inmediata o fecha)
+ I->>G: cambiarEstado(idEpisodio, PUBLICAR)
+ G->>E: aplicar(PUBLICAR)
+ E-->>G: estado PUBLICADO (cambio registrado, suscriptores notificados)
+ G-->>I: episodio publicado
+ I-->>P: confirmación de publicación
+end

@@ -1,0 +1,26 @@
+sequenceDiagram
+actor U as Usuario
+participant I as :Interfaz web
+participant C as :ControlAcceso
+participant D as :Usuario (datos)
+U->>I: enviarCredenciales(correo, contraseña)
+I->>C: autenticar(correo, contraseña)
+C->>D: buscarPorCorreo(correo)
+D-->>C: usuario
+alt credenciales válidas
+ C->>C: crearSesion(usuario.rol)
+ C-->>I: sesión iniciada (rol)
+ I-->>U: mostrar opciones del rol
+ U->>I: solicitarFuncion(función)
+ I->>C: comprobarPermiso(rol, función)
+ alt función permitida para el rol
+  C-->>I: permitido
+  I-->>U: mostrar función
+ else función no permitida
+  C-->>I: denegado
+  I-->>U: acceso denegado
+ end
+else credenciales incorrectas
+ C-->>I: error de autenticación
+ I-->>U: mensaje genérico (sin indicar qué dato falla)
+end

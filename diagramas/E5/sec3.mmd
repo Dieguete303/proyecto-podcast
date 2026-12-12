@@ -1,0 +1,21 @@
+sequenceDiagram
+actor S as Suscriptor
+participant I as :Interfaz web
+participant A as :ControlAcceso
+participant U as :Suscripcion
+participant E as :Episodio
+participant R as :Reproduccion
+S->>I: reproducir(idEpisodio)
+I->>A: puedeReproducir(idUsuario, idEpisodio)
+A->>E: obtenerAcceso()
+E-->>A: accesoAnticipado, nivelMinimo
+A->>U: obtenerActiva(idUsuario)
+U-->>A: suscripción y nivel (o ninguna)
+alt suscripción activa y nivel suficiente
+ A-->>I: permitido
+ I->>R: registrar(idUsuario, idEpisodio, fecha)
+ I-->>S: reproducir audio del episodio
+else sin suscripción activa o nivel insuficiente
+ A-->>I: denegado (nivel requerido)
+ I-->>S: mostrar nivel de suscripción necesario
+end

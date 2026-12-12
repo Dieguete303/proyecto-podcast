@@ -1,0 +1,29 @@
+sequenceDiagram
+actor P as Podcaster
+participant G as :GestorEpisodios
+participant R as :RepositorioEpisodios
+participant E as :Episodio
+participant T as :TablaTransiciones
+participant H as :RegistroHistorial
+participant N as :NotificadorSuscriptores
+participant M as :GestorNotificaciones
+P->>G: cambiarEstado(id, PUBLICAR, autor)
+G->>R: obtener(id)
+R-->>G: episodio
+G->>E: adjuntar(historial), adjuntar(notificador)
+G->>E: aplicar(PUBLICAR, ahora, autor)
+E->>T: siguiente(estado, PUBLICAR)
+T-->>E: PUBLICADO
+alt audio y notas adjuntos
+ E->>E: cambiar estado y crear CambioEstado
+ E->>H: actualizar(cambio, episodio)
+ H->>R: guardarCambio(cambio)
+ E->>N: actualizar(cambio, episodio)
+ N->>M: notificarPublicacion(episodio)
+ E-->>G: ok
+ G->>R: guardar(episodio)
+ G-->>P: episodio publicado
+else falta audio o notas
+ E-->>G: TransicionNoPermitida (no se avisa a ningún observador)
+ G-->>P: error, el estado no cambia
+end
